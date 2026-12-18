@@ -13,11 +13,12 @@ const Input = ({
       <input
         type={type}
         placeholder={placeholder}
-        className={className}
+        className={`${className}${error ? " app-input-error" : ""}`}
+        aria-invalid={!!error}
         {...(register ? register(name, validation) : {})}
         {...props}
       />
-      {error && <p className="ErrorMessage">{error}</p>}
+      {error && <p className="ErrorMessage" role="alert">{error}</p>}
      </>
   );
 };

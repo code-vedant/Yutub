@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "./apiClient";
 
 const BASE_URL =
   (import.meta.env.VITE_NODE_ENV !== "development"
@@ -9,7 +9,7 @@ const CommentService = {
   // ------- VIDEO COMMENTS -------
   getVideoComments: async (videoId) => {
     try {
-      const response = await axios.get(`${BASE_URL}/video/${videoId}`);
+      const response = await axios.get(`${BASE_URL}/${videoId}`);
       return response.data;
     } catch (error) {
       console.error("Error getting video comments", error);
@@ -17,9 +17,9 @@ const CommentService = {
     }
   },
 
-  addVideoComment: async (accessToken, videoId, data) => {
+  addVideoComment: async ({ accessToken }, videoId, data) => {
     try {
-      const response = await axios.post(`${BASE_URL}/video/${videoId}`, data, {
+      const response = await axios.post(`${BASE_URL}/${videoId}`, data, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -34,7 +34,7 @@ const CommentService = {
   // ------- TWEET COMMENTS -------
   getTweetComments: async (tweetId) => {
     try {
-      const response = await axios.get(`${BASE_URL}/tweet/${tweetId}`);
+      const response = await axios.get(`${BASE_URL}/${tweetId}`);
       return response.data;
     } catch (error) {
       console.error("Error getting tweet comments", error);
@@ -42,9 +42,9 @@ const CommentService = {
     }
   },
 
-  addTweetComment: async (accessToken, tweetId, data) => {
+  addTweetComment: async ({ accessToken }, tweetId, data) => {
     try {
-      const response = await axios.post(`${BASE_URL}/tweet/${tweetId}`, data, {
+      const response = await axios.post(`${BASE_URL}/${tweetId}`, data, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -59,7 +59,7 @@ const CommentService = {
   // ------- PHOTO COMMENTS -------
   getPhotoComments: async (photoId) => {
     try {
-      const response = await axios.get(`${BASE_URL}/photo/${photoId}`);
+      const response = await axios.get(`${BASE_URL}/${photoId}`);
       return response.data;
     } catch (error) {
       console.error("Error getting photo comments", error);
@@ -67,9 +67,9 @@ const CommentService = {
     }
   },
 
-  addPhotoComment: async (accessToken, photoId, data) => {
+  addPhotoComment: async ({ accessToken }, photoId, data) => {
     try {
-      const response = await axios.post(`${BASE_URL}/photo/${photoId}`, data, {
+      const response = await axios.post(`${BASE_URL}/${photoId}`, data, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -82,7 +82,7 @@ const CommentService = {
   },
 
   // ------- COMMON TO ALL -------
-  updateComment: async (accessToken, commentId, data) => {
+  updateComment: async ({ accessToken }, commentId, data) => {
     try {
       const response = await axios.patch(`${BASE_URL}/c/${commentId}`, data, {
         headers: {
@@ -96,7 +96,7 @@ const CommentService = {
     }
   },
 
-  deleteComment: async (accessToken, commentId) => {
+  deleteComment: async ({ accessToken }, commentId) => {
     try {
       const response = await axios.delete(`${BASE_URL}/c/${commentId}`, {
         headers: {

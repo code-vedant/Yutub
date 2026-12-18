@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "./apiClient";
 
 const API_URL =
   (import.meta.env.VITE_NODE_ENV !== "development"
@@ -13,7 +13,7 @@ const TweetService = {
       });
       return response.data
     } catch (error) {
-      console.error("Error fetching all tweets:", error.response?.data?.message);
+      console.error("Error fetching all tweets:", error.response.data.message);
       throw error;
     }
   },
@@ -22,7 +22,7 @@ const TweetService = {
         const response = await axios.get(`${API_URL}/${tweetId}`);
         return response.data;
       } catch (error) {
-        console.error("Error fetching tweet by ID:", error.response?.data?.message);
+        console.error("Error fetching tweet by ID:", error.response.data.message);
         throw error;
       }
   },

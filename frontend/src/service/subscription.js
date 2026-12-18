@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "./apiClient";
 
 const API_URL = (import.meta.env.VITE_NODE_ENV !== "development" ? import.meta.env.VITE_API_URL  : "http://localhost:8000/api/v1") + '/subscriptions';
 
@@ -21,7 +21,7 @@ const SubService = {
             throw error
         }
     },
-    toggleSubscription: async (accessToken, channelId) => {
+    toggleSubscription: async ({accessToken}, channelId) => {
         try {
             const response = await axios.post(`${API_URL}/c/${channelId}`, {}, {
                 headers: {

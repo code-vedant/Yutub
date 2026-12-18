@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "./apiClient";
 
 const API_URL = (import.meta.env.VITE_NODE_ENV !== "development" ? import.meta.env.VITE_API_URL  : "http://localhost:8000/api/v1") + '/photos'
 
@@ -84,7 +84,7 @@ const PhotoService = {
     } catch (error) {
       console.error(
         `Error getting own photos`,
-        error.response?.data
+        error.response.data
       );
       throw error;
     }

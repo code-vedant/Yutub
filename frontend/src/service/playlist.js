@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "./apiClient";
 
 const API_URL = (import.meta.env.VITE_NODE_ENV !== "development" ? import.meta.env.VITE_API_URL  : "http://localhost:8000/api/v1") + '/playlist';
 
@@ -23,7 +23,7 @@ const PlaylistService = {
       console.error(error);
     }
   },
-  createPlaylist: async (accessToken, playlistData) => {
+  createPlaylist: async (playlistData,{accessToken}) => {
     try {
       const response = await axios.post(`${API_URL}/`, playlistData, {
         headers: {
@@ -68,7 +68,7 @@ const PlaylistService = {
       console.error(error);
     }
   },
-  updatePlaylist: async (accessToken, playlistId, playlistData) => {
+  updatePlaylist: async ({accessToken}, playlistId, playlistData) => {
     // console.log(`Updating playlist with ID: ${playlistId}`, playlistData);
     
     try {
@@ -86,7 +86,7 @@ const PlaylistService = {
       console.error(error);
     }
   },
-  deletePLaylist: async (accessToken, playlistId) => {
+  deletePLaylist: async ({accessToken}, playlistId) => {
     try {
       const response = await axios.delete(`${API_URL}/${playlistId}`, {
         headers: {

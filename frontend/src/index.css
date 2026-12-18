@@ -20,18 +20,153 @@ body {
   max-width: 2100px;
   background-color: #fffefe;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 a {
   text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
 }
 
 button{
-  transition: scale 0.1s ease;
+  transition: scale 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
 }
 
 button:active{
-  scale: 0.9;
+  scale: 0.95;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  scale: 1;
+}
+
+/* Clear, consistent keyboard focus across the app instead of the
+   inconsistent/no browser default outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary-color, #3498db);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+img, video {
+  -webkit-user-drag: none;
+}
+
+::selection {
+  background: var(--primary-color, #3498db);
+  color: #fff;
+}
+
+/* Modern slim scrollbar, consistent across the app */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.38);
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Shared button spinner (used by the auth Button component while isLoading) */
+.app-btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: app-btn-spin 0.7s linear infinite;
+}
+@keyframes app-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Shared invalid-input affordance (used by the auth Input component) */
+.app-input-error {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 1px rgba(231, 76, 60, 0.25);
+}
+
+/* App-wide crash fallback (ErrorBoundary) */
+.error-boundary-screen {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #fffefe;
+}
+.error-boundary-card {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 36px 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.25s ease;
+}
+.error-boundary-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.error-boundary-card h1 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  color: #222;
+}
+.error-boundary-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.error-boundary-btn {
+  background: var(--primary-color, #3498db);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.error-boundary-btn:hover {
+  opacity: 0.9;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 

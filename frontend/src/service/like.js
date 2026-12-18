@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "./apiClient";
 
 const API_URL =
   (import.meta.env.VITE_NODE_ENV !== "development"
@@ -7,19 +7,19 @@ const API_URL =
 
 const LikeService = {
   // ---------- Toggle Likes ----------
-  toggleVideoLike: async (accessToken, videoId) => {
+  toggleVideoLike: async ({ accessToken }, videoId) => {
     return await LikeService._toggleLike(`/toggle/v/${videoId}`, accessToken);
   },
 
-  toggleCommentLike: async (accessToken, commentId) => {
+  toggleCommentLike: async ({ accessToken }, commentId) => {
     return await LikeService._toggleLike(`/toggle/c/${commentId}`, accessToken);
   },
 
-  toggleTweetLike: async (accessToken, tweetId) => {
+  toggleTweetLike: async ({ accessToken }, tweetId) => {
     return await LikeService._toggleLike(`/toggle/t/${tweetId}`, accessToken);
   },
 
-  togglePhotoLike: async (accessToken, photoId) => {
+  togglePhotoLike: async ({ accessToken }, photoId) => {
     return await LikeService._toggleLike(`/toggle/p/${photoId}`, accessToken);
   },
 
@@ -65,19 +65,19 @@ const LikeService = {
   },
 
   // ---------- Check if Liked ----------
-  checkVideoLiked: async (accessToken, videoId) => {
+  checkVideoLiked: async ({accessToken}, videoId) => {
     return await LikeService._checkLiked(`/check/v/${videoId}`, accessToken);
   },
 
-  checkTweetLiked: async (accessToken, tweetId) => {
+  checkTweetLiked: async ({accessToken}, tweetId) => {
     return await LikeService._checkLiked(`/check/t/${tweetId}`, accessToken);
   },
 
-  checkPhotoLiked: async (accessToken, photoId) => {
+  checkPhotoLiked: async ({accessToken}, photoId) => {
     return await LikeService._checkLiked(`/check/p/${photoId}`, accessToken);
   },
 
-  checkCommentLiked: async (accessToken, commentId) => {
+  checkCommentLiked: async ({accessToken}, commentId) => {
     return await LikeService._checkLiked(`/check/c/${commentId}`, accessToken);
   },
 

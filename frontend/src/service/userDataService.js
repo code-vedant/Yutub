@@ -9,7 +9,7 @@ const getUserData = async (accessToken, userId) => {
         LikeService.getLikedVideos(accessToken),
         LikeService.getLikedTweet(accessToken),
         LikeService.getLikedComment(accessToken),
-        SubService.getSubscribedChannel(userId),
+        SubService.getSubscribedChannel(accessToken, userId),
       ]);
 
     return {
