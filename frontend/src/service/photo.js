@@ -84,7 +84,7 @@ const PhotoService = {
     } catch (error) {
       console.error(
         `Error getting own photos`,
-        error.response.data
+        error.response?.data
       );
       throw error;
     }

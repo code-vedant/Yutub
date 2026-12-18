@@ -21,7 +21,7 @@ const CollectionService = {
       throw error
     }
   },
-  createCollection: async (collectionData,{accessToken}) => {
+  createCollection: async (collectionData, accessToken) => {
     try {
       const response = await axios.post(`${API_URL}/`, collectionData, {
         headers: {
@@ -33,7 +33,7 @@ const CollectionService = {
       throw new Error("Error creating collection: " + error.response?.data.message);
     }
   },
-  addPhoto: async ({accessToken}, photoId, collectionId) => {
+  addPhoto: async (accessToken, photoId, collectionId) => {
     try {
       const response = await axios.patch(
         `${API_URL}/add/${photoId}/${collectionId}`,
@@ -51,7 +51,7 @@ const CollectionService = {
       throw error
     }
   },
-  removePhoto: async ({accessToken}, photoId, collectionId) => {
+  removePhoto: async (accessToken, photoId, collectionId) => {
     console.log(accessToken, photoId, collectionId);
     
     try {
@@ -69,7 +69,7 @@ const CollectionService = {
       console.error(error);
     }
   },
-  updateCollection: async ({accessToken}, collectionId, collectionData) => {
+  updateCollection: async (accessToken, collectionId, collectionData) => {
     try {
       const response = await axios.patch(
         `${API_URL}/${collectionId}`,
@@ -85,7 +85,7 @@ const CollectionService = {
       console.error(error);
     }
   },
-  deleteCollection: async ({accessToken}, collectionId) => {
+  deleteCollection: async (accessToken, collectionId) => {
     try {
       const response = await axios.delete(`${API_URL}/${collectionId}`, {
         headers: {

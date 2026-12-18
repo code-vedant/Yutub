@@ -21,7 +21,7 @@ const SubService = {
             throw error
         }
     },
-    toggleSubscription: async ({accessToken}, channelId) => {
+    toggleSubscription: async (accessToken, channelId) => {
         try {
             const response = await axios.post(`${API_URL}/c/${channelId}`, {}, {
                 headers: {

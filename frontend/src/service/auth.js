@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getErrorMessage } from "../utils/errorMessage.js";
 
 const API_URL =
   (import.meta.env.VITE_NODE_ENV !== "development"
@@ -12,7 +13,7 @@ const AuthService = {
       return response.data;
     } catch (error) {
       console.error("Login error:", error.response?.data.message);
-      throw error.response?.data.message || new Error("Login failed");
+      throw new Error(getErrorMessage(error, "Login failed."));
     }
   },
 
@@ -25,7 +26,7 @@ const AuthService = {
       });
       return response.data;
     } catch (error) {
-      return error.response?.data.message || new Error("Login failed");
+      throw new Error(getErrorMessage(error, "Signup failed."));
     }
   },
 
@@ -43,7 +44,7 @@ const AuthService = {
     return response.data;
   },
 
-  getUserData: async ({accessToken}) => {
+  getUserData: async (accessToken) => {
     try {
       const response = await axios.get(`${API_URL}/current-user`, {
         headers: {
